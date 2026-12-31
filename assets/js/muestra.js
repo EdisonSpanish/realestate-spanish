@@ -270,6 +270,7 @@ function crearBotonSonido() {
     } catch (e) { return null; }
   }
 
+function mensajeConPista(msg,it){return (typeof it.pista==='string'&&it.pista.trim())?msg+' Pista: '+it.pista.trim():msg}
 function ejercicios(){
   var progUnidad=document.body.getAttribute('data-unidad');
   $$('.ejercicio').forEach(function(box){
@@ -291,12 +292,12 @@ function ejercicios(){
         var lista=shuffle(it.o);var done=false;
         lista.forEach(function(o){var b=h('button',{class:'op',type:'button',text:o});b.addEventListener('click',function(){if(done)return;
           if(o===it.a){done=true;b.classList.add('bien');fila.classList.add('bien');fb.textContent='✔ '+(it.fb||'');fb.className='fb ok';sonido(true);ok++;termina()}
-          else{fallo(n,(it.say?'[audio] '+it.say+(it.t?' · '+it.t:''):(it.img?'[imagen] ':'')+(it.t||'')),o,it.a);b.classList.add('mal');fila.classList.add('mal');fb.textContent='✘ Prueba otra vez.';fb.className='fb mal';sonido(false);setTimeout(function(){b.classList.remove('mal');fila.classList.remove('mal')},700)}});ops.appendChild(b)});
+          else{fallo(n,(it.say?'[audio] '+it.say+(it.t?' · '+it.t:''):(it.img?'[imagen] ':'')+(it.t||'')),o,it.a);b.classList.add('mal');fila.classList.add('mal');fb.textContent=mensajeConPista('✘ Prueba otra vez.',it);fb.className='fb mal';sonido(false);setTimeout(function(){b.classList.remove('mal');fila.classList.remove('mal')},700)}});ops.appendChild(b)});
         fila.appendChild(ops);fila.appendChild(fb);cuerpo.appendChild(fila)});
     }
     if(['completar','situaciones','corregir','contexto','escuchar','imagen'].indexOf(d.kind)>-1){elecciones(d.items)}
     else if(d.kind==='vf'){
-      var items=d.items.map(function(x){return {t:x.t,o:['Verdadero','Falso'],a:x.a?'Verdadero':'Falso',fb:x.fb}});elecciones(items)}
+      var items=d.items.map(function(x){return {t:x.t,o:['Verdadero','Falso'],a:x.a?'Verdadero':'Falso',fb:x.fb,pista:x.pista}});elecciones(items)}
     else if(d.kind==='relacionar'){
       total=d.pairs.length;var rights=shuffle(d.pairs.map(function(p){return p[1]}));
       d.pairs.forEach(function(p,n){var fila=h('div',{class:'item'}),fb=h('p',{class:'fb'}),sel=h('select',{'aria-label':'Respuesta para '+p[0]});
@@ -306,7 +307,7 @@ function ejercicios(){
     }
     else if(d.kind==='clasificar'){
       total=d.items.length;d.items.forEach(function(it,n){var fila=h('div',{class:'item'}),ops=h('div',{class:'cat-botones'}),fb=h('p',{class:'fb'});fila.appendChild(h('div',{class:'t',text:(n+1)+'. '+it.t}));var done=false;
-        d.cats.forEach(function(c){var b=h('button',{class:'op',type:'button',text:c});b.addEventListener('click',function(){if(done)return;if(c===it.a){done=true;b.classList.add('bien');fila.classList.add('bien');fb.textContent='✔';fb.className='fb ok';sonido(true);ok++;termina()}else{fallo(n,it.t,c,it.a);b.classList.add('mal');fila.classList.add('mal');fb.textContent='✘ Prueba otra vez.';fb.className='fb mal';sonido(false);setTimeout(function(){b.classList.remove('mal');fila.classList.remove('mal')},700)}});ops.appendChild(b)});
+        d.cats.forEach(function(c){var b=h('button',{class:'op',type:'button',text:c});b.addEventListener('click',function(){if(done)return;if(c===it.a){done=true;b.classList.add('bien');fila.classList.add('bien');fb.textContent='✔';fb.className='fb ok';sonido(true);ok++;termina()}else{fallo(n,it.t,c,it.a);b.classList.add('mal');fila.classList.add('mal');fb.textContent=mensajeConPista('✘ Prueba otra vez.',it);fb.className='fb mal';sonido(false);setTimeout(function(){b.classList.remove('mal');fila.classList.remove('mal')},700)}});ops.appendChild(b)});
         fila.appendChild(ops);fila.appendChild(fb);cuerpo.appendChild(fila)});
     }
     else if(d.kind==='ordenar'){
@@ -345,7 +346,7 @@ function ejercicios(){
             if(exacto){fb.textContent='✔ '+it.fb}
             else{fb.textContent='✔ Correcto';fb.appendChild(h('span',{class:'forma',text:' · Se escribe: '+fm}))}
             fb.className='fb ok';sonido(true);ok++;termina()}
-          else{fallos++;fallo(n,it.t,v.trim(),it.fb||(it.a&&it.a[0])||'');fila.classList.add('mal');fb.textContent='✘ Casi. Prueba otra vez.';fb.className='fb mal';sonido(false);if(fallos>=2)ver.hidden=false}}
+          else{fallos++;fallo(n,it.t,v.trim(),it.fb||(it.a&&it.a[0])||'');fila.classList.add('mal');fb.textContent=mensajeConPista('✘ Casi. Prueba otra vez.',it);fb.className='fb mal';sonido(false);if(fallos>=2)ver.hidden=false}}
         bt.addEventListener('click',comprobar);inp.addEventListener('keydown',function(e){if(e.key==='Enter')comprobar()});
         ver.addEventListener('click',function(){fb.textContent='Modelo: '+it.fb;fb.className='fb'});
         fila.appendChild(h('div',{class:'t',text:(n+1)+'. '+it.t}));fila.appendChild(h('div',{class:'campo-fila'},[inp,bt,ver]));fila.appendChild(fb);cuerpo.appendChild(fila)});
