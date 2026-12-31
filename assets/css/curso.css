@@ -496,3 +496,6 @@ main > .mi-progreso-caja{max-width:var(--ancho);margin:2.4rem auto;padding:0 1.1
 .tarjeta-u > div > .etiqueta{align-self:flex-start}
 .tarjeta-u > div > h3:first-child{padding-right:3rem}
 @media(max-width:43.99rem){.portada-publica > .acceso-form{width:calc(100% - 2.2rem);margin-left:auto;margin-right:auto}main > .acceso-gate .acceso-form{width:100%}}
+.lista-unidades-pub li div > b,.lista-unidades-pub li div > small,.lista-unidades-pub li div > a{display:block}
+.lista-unidades-pub li div > small{margin-top:.3rem}
+.lista-unidades-pub li div{flex:1;min-width:0}
