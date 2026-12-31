@@ -433,6 +433,12 @@ textarea.campo{resize:vertical}
 #tests-bloques .tarjeta-u{padding:1rem 1.1rem 1.1rem;position:relative}
 #tests-bloques .tarjeta-u p{margin:.35rem 1.5rem 0 0}
 .tb-marca{position:absolute;right:1rem;top:1rem;font-weight:700;color:var(--laguna-osc)}
+/* muestras públicas cortas */
+.muestra-intro{font-size:1.08rem;line-height:1.55;margin:.8rem 0 0}
+.muestra-cierre{background:var(--laguna-lavado);border:1px solid var(--laguna);border-radius:14px;padding:1.3rem 1.5rem}
+.muestra-cierre .acciones,.muestra-cierre p{display:flex;gap:.7rem;flex-wrap:wrap}
+.muestra-cierre .btn{display:inline-flex;align-items:center}
+.enlace-muestra{display:inline-block;margin-top:.25rem;font-weight:700;color:var(--laguna)}
 /* curso especializado + coming soon + guía + glosario */
 .portada-caja img{object-fit:cover;background:#E6F0F2}
 .tarjeta-u.proxima{opacity:.72;cursor:default;border-style:dashed;pointer-events:none}
