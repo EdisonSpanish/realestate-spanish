@@ -132,18 +132,19 @@
   function nuevoEstado() {
     return { i: 0, items: D.items.map(function () { return { intentos: 0, primero: null, despues: false, pistas: 0, resuelto: false, revelado: false, marca: null, elegidas: [] }; }), terminado: false, progresoEnviado: false };
   }
+  function idGuardado() { var m = /-bloque-(\d+-\d+)$/.exec(String(D.id || '')); return m ? 'realestate-bloque-' + m[1] : (D.id || 'tg'); }
   function guardar() {
     if (!D.config || D.config.resultados_guardado_local === false) return;
-    try { localStorage.setItem(CLAVE + ':' + (D.id || 'tg'), JSON.stringify(S)); } catch (e) {}
+    try { localStorage.setItem(CLAVE + ':' + idGuardado(), JSON.stringify(S)); } catch (e) {}
   }
   function cargar() {
     try {
-      var o = JSON.parse(localStorage.getItem(CLAVE + ':' + (D.id || 'tg')) || 'null');
+      var o = JSON.parse(localStorage.getItem(CLAVE + ':' + idGuardado()) || 'null');
       if (o && o.items && o.items.length === D.items.length) return o;
     } catch (e) {}
     return null;
   }
-  function borrar() { try { localStorage.removeItem(CLAVE + ':' + (D.id || 'tg')); } catch (e) {} }
+  function borrar() { try { localStorage.removeItem(CLAVE + ':' + idGuardado()); } catch (e) {} }
 
   function bloqueDe(id) {
     var b = (D.bloques || []).filter(function (x) { return (x.items || []).indexOf(id) > -1; })[0];

@@ -1,7 +1,7 @@
 /* Tests por bloques (Spanish for Real Estate): mejor resultado de cada bloque y medidor de la portada. */
 (function () {
   'use strict';
-  var BLOQUES = ["01-05", "06-10"];
+  var BLOQUES = ["01-05", "06-10", "11-15", "16-20"];
   var CLAVE = 'realestate-bloques-mejor-v1', APROB = 90;
   function leer() { try { return JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch (e) { return {}; } }
   function anotar(b, pct) {
