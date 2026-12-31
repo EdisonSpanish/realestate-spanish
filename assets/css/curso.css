@@ -430,7 +430,9 @@ textarea.campo{resize:vertical}
 .tests-bloques-medidor-txt{margin:0 0 .3rem;font-weight:700;color:var(--laguna-osc)}
 .tests-bloques-barra{height:10px;background:rgba(28,42,48,.12);border-radius:999px;overflow:hidden;max-width:28rem}
 .tests-bloques-barra i{display:block;height:100%;width:0;background:#2e8b57;border-radius:999px}
-.tb-marca{margin-left:auto;font-weight:700;color:var(--laguna-osc)}
+#tests-bloques .tarjeta-u{padding:1rem 1.1rem 1.1rem;position:relative}
+#tests-bloques .tarjeta-u p{margin:.35rem 1.5rem 0 0}
+.tb-marca{position:absolute;right:1rem;top:1rem;font-weight:700;color:var(--laguna-osc)}
 /* curso especializado + coming soon + guía + glosario */
 .portada-caja img{object-fit:cover;background:#E6F0F2}
 .tarjeta-u.proxima{opacity:.72;cursor:default;border-style:dashed;pointer-events:none}
