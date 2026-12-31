@@ -477,3 +477,22 @@ textarea.campo{resize:vertical}
 .glo-badge.cat{background:var(--ocre);color:#2b2112}
 .glo-unidad{margin-left:auto;font-weight:700;color:var(--laguna-osc)}
 @media(max-width:43.99rem){.guia-pasos{grid-template-columns:1fr}.guia-extra .btn{width:100%;justify-content:center}.glo-unidad{margin-left:0}}
+
+/* Diseno centrado segun Medical, 2026-12-31 */
+section.como{max-width:var(--ancho);margin:2.4rem auto;padding:0 1.1rem}
+main > aside.aviso,.portada-publica > aside.aviso{width:calc(100% - 2.2rem);max-width:calc(var(--ancho) - 2.2rem);margin:2.4rem auto}
+.intro > ul.reparto{width:100%}
+.intro .reparto li{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.tarjetas-u{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.tarjeta-u{position:relative}
+.tarjeta-u > div:not(.foto):not(.cuerpo){padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1;min-width:0}
+.tarjeta-u > div:not(.foto):not(.cuerpo) p{margin:.15rem 0}
+.tarjeta-u .es-sub{color:var(--musgo);font-style:italic}
+.tarjeta-u > .u-ico{position:absolute;right:.7rem;top:.7rem;z-index:1;background:var(--papel-claro);border-radius:999px;padding:.1rem .6rem;font-size:1.3rem;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.45rem}
+.chips > span{font-size:.8rem;line-height:1.45;background:var(--laguna-lavado);color:var(--laguna-osc);border-radius:999px;padding:.05rem .6rem}
+main > .acceso-gate{width:calc(100% - 2.2rem);max-width:44rem;margin:2.4rem auto;padding:1.5rem 1.2rem;border-radius:var(--radio,16px)}
+main > .mi-progreso-caja{max-width:var(--ancho);margin:2.4rem auto;padding:0 1.1rem}
+.tarjeta-u > div > .etiqueta{align-self:flex-start}
+.tarjeta-u > div > h3:first-child{padding-right:3rem}
+@media(max-width:43.99rem){.portada-publica > .acceso-form{width:calc(100% - 2.2rem);margin-left:auto;margin-right:auto}main > .acceso-gate .acceso-form{width:100%}}
